@@ -6,7 +6,7 @@ const SITE = {
   role: { en: 'Undergraduate Student @ University of Greenwich (Vietnam)', vi: 'Đại học Greenwich (Việt Nam)' },
   bio: {
     en: 'I am an undergraduate student pursuing a degree in Computing at University of Greenwich (UK) through a transnational education program with FPT university delivered in Vietnam, my specialisation is Natural Language Processing.',
-    vi: 'Mình là cựu học sinh D2K10 trường THPT Thực Hành Sư Phạm, hiện là sinh viên ngành Computing tại Đại học Greenwich (Việt Nam), chuyên môn của mình là Xử lý ngôn ngữ tự nhiên (NLP), thuộc mảng trí tuệ nhân tạo. Ngoài ra trước đó mình từng nhận học bổng GRE Talent 2024 (50%) học phí, trị giá 267 triệu đồng, và đạt giải Quán quân Promptkathon 2025 của Greenwich Việt Nam cơ sở Cần Thơ. Mình từng có IELTS 8.0 lúc còn học ở THSP, nhưng mà nó hết hạn rùi.'
+    vi: 'Mình là cựu học sinh D2K10 trường THPT Thực Hành Sư Phạm, hiện là sinh viên ngành Computing tại Đại học Greenwich (Việt Nam), chuyên môn của mình là Xử lý ngôn ngữ tự nhiên (NLP), thuộc mảng trí tuệ nhân tạo. Cho đến nay, mình đã có 2 bài báo khoa học được xuất bản trong lĩnh vực này. Ngoài ra trước đó mình từng nhận học bổng GRE Talent 2024 (50% học phí), trị giá 267 triệu đồng, và đạt giải Quán quân Promptkathon 2025 của Greenwich Việt Nam cơ sở Cần Thơ. Mình từng có IELTS 8.0 lúc còn học ở THSP, nhưng mà nó hết hạn rùi.'
   },
   // Set enabled to false after the talk to hide this section.
   talk: {
