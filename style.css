@@ -27,7 +27,7 @@ a:focus-visible,button:focus-visible { outline: 2px solid #4779b4; outline-offse
 .language-bar button:focus-visible { outline-color: white; }
 .sidebar { background: var(--sidebar); padding: 0 27px 45px; min-width: 0; }
 .portrait { position: relative; margin: -126px auto 34px; width: 208px; height: 208px; border: 6px solid white; border-radius: 50%; overflow: hidden; background: #dce2e9; display: flex; flex-direction: column; align-items: center; justify-content: center; color: #46566b; text-align: center; }
-.portrait img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.portrait img { width: 100%; height: 100%; object-fit: contain; display: block;  }
 .initials { font-size: 42px; line-height: 1.2; }
 .photo-label { font-size: 13px; margin-top: 6px; }
 .side-section + .side-section { margin-top: 38px; }
@@ -111,3 +111,34 @@ html[lang="vi"] h3 {
     letter-spacing: normal;
     line-height: 1.4;
 }
+#talk-note:empty {
+    display: none;
+}
+
+/* Beyond Research: natural photo proportions and quiet, editorial captions. */
+#gallery-section[hidden] { display: none; }
+.gallery-intro { margin-bottom: 17px; }
+.gallery-grid { column-count: 3; column-gap: 14px; }
+.gallery-photo { margin: 0 0 17px; break-inside: avoid; }
+.gallery-photo-button { display: block; width: 100%; padding: 0; border: 0; background: #edf0f2; overflow: hidden; cursor: zoom-in; }
+.gallery-photo-button img { display: block; width: 100%; height: auto; transition: transform .2s ease, opacity .2s ease; }
+@media (hover: hover) {
+  .gallery-photo-button:hover img { transform: scale(1.025); opacity: .9; }
+}
+.gallery-photo figcaption { margin-top: 5px; font-size: 13px; line-height: 1.4; color: var(--muted); }
+/* Native dialog: keyboard focus is trapped and Escape dismisses the viewer. */
+.gallery-lightbox { width: min(900px, calc(100% - 32px)); max-height: calc(100% - 32px); margin: auto; padding: 16px 20px; border: 1px solid var(--line); background: #fff; color: var(--body); }
+.gallery-lightbox::backdrop { background: rgba(13, 24, 38, .88); }
+body:has(.gallery-lightbox[open]) { overflow: hidden; }
+.lightbox-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+.lightbox-toolbar h2 { font-size: 19px; color: var(--navy); }
+.lightbox-close { font-size: 25px; line-height: 1; min-width: 38px; min-height: 38px; }
+.lightbox-figure { margin: 0; text-align: center; }
+.lightbox-figure img { display: block; max-width: 100%; max-height: 65vh; width: auto; height: auto; margin: 0 auto; object-fit: contain; }
+.lightbox-figure figcaption { margin-top: 10px; color: var(--muted); }
+.lightbox-navigation { display: flex; align-items: center; justify-content: center; gap: 16px; margin-top: 12px; font-size: 13px; color: var(--muted); }
+.lightbox-navigation button { font-size: 18px; min-width: 42px; min-height: 36px; }
+.lightbox-navigation button:disabled { opacity: .45; cursor: default; }
+@media (max-width: 760px) { .gallery-grid { column-count: 2; column-gap: 12px; } }
+@media (prefers-reduced-motion: reduce) { .gallery-photo-button img { transition: none; } }
+@media print { .gallery-lightbox { display: none !important; } }

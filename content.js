@@ -2,24 +2,24 @@
 // Empty URLs are intentionally disabled until you provide the real information.
 const SITE = {
   name: { en: 'Duy Anh Nguyen', vi: 'Nguyễn Duy Anh' },
-  photo: '', // e.g. 'assets/profile.jpg'
-  role: { en: 'Undergraduate Student @ University of Greenwich (Vietnam)', vi: 'Sinh viên Đại học Greenwich (Việt Nam)' },
+  photo: 'assets/profile.jpg', // e.g. 'assets/profile.jpg'
+  role: { en: 'Undergraduate Student @ University of Greenwich (Vietnam)', vi: 'Đại học Greenwich (Việt Nam)' },
   bio: {
     en: 'I am an undergraduate student pursuing a degree in Computing at University of Greenwich (UK) through a transnational education program with FPT university delivered in Vietnam, my specialisation is Natural Language Processing.',
-    vi: 'Mình là cựu học sinh trường THPT Thực Hành Sư Phạm K10, hiện là sinh viên đại học đang theo học ngành Computing tại Đại học Greenwich (Vương Quốc Anh) thông qua chương trình giáo dục xuyên quốc gia với Đại học FPT tại Việt Nam, chuyên môn của mình là Xử lý ngôn ngữ tự nhiên.'
+    vi: 'Mình là cựu học sinh D2K10 trường THPT Thực Hành Sư Phạm, hiện là sinh viên ngành Computing tại Đại học Greenwich (Việt Nam), chuyên môn của mình là Xử lý ngôn ngữ tự nhiên (NLP), thuộc mảng trí tuệ nhân tạo. Ngoài ra trước đó mình từng nhận học bổng GRE Talent 2024 (50%) học phí, trị giá 267 triệu đồng, và đạt giải Quán quân Promptkathon 2025 của Greenwich Việt Nam cơ sở Cần Thơ. Mình từng có IELTS 8.0 lúc còn học ở THSP, nhưng mà nó hết hạn rùi.'
   },
   // Set enabled to false after the talk to hide this section.
   talk: {
     enabled: true,
-    formUrl: '', // Paste your public Google Form response link here.
+    formUrl: 'https://docs.google.com/forms/d/e/1FAIpQLSfe3ktkZBJ6rX9-9qlTO2zneJow-VDMb2bhSEJhOEz11CC8Mw/viewform?usp=dialog', // Paste your public Google Form response link here.
     heading: { en: 'Upcoming Talk & Q&A', vi: 'Dành cho các bạn học sinh THSP' },
     description: {
       en: 'I have been invited back to my former high school for an upcoming talk. If you are a student attending the session, feel free to submit your questions in advance. This will help me prepare and make our discussion more useful to you.',
       vi: 'Sắp tới mình hân hạnh được cô Dẹn mời về trường THPT Thực Hành Sư Phạm để có một vài chia sẻ với các bạn. Nếu bạn là học sinh lớp cô Dẹn, vui lòng gửi trước câu hỏi của bạn để mình có thể chuẩn bị trước và trả lời một cách chu đáo nhất. Còn nếu không thì thôi hihi. '
     },
     button: { en: 'Submit a question', vi: 'Gửi câu hỏi' },
-    pendingNote: { en: 'The question submission form will be available soon.', vi: 'Biểu mẫu gửi câu hỏi sẽ sớm được mở.' },
-    activeNote: { en: 'Opens in Google Forms in a new tab.', vi: 'Biểu mẫu Google Forms sẽ mở trong một thẻ mới.' }
+    pendingNote: { en: '', vi: '' },
+    activeNote: { en: '', vi: '' }
   },
   publications: [
     {
@@ -38,7 +38,7 @@ const SITE = {
     },
     {
       title: 'Error-Supervised Synthetic Learner Writing for Automated Essay Scoring',
-      authors: 'Duy Anh Nguyen, Trung-Hau Nguyen, Hoang-Khoa Trinh',
+      authors: 'Duy Anh Nguyen',
       venue: 'arXiv preprint arXiv:2605.25924, 2026',
       description: { en: 'We don\'t talk about this one....', vi: 'Bài này vừa bị reviewer dập tan nát...' },
       links: [ { label: { en: 'arXiv', vi: 'arXiv' }, url: 'https://arxiv.org/abs/2605.25924' } ]
@@ -48,11 +48,32 @@ const SITE = {
     { title: { en: 'BSc (Hons) Computing', vi: 'Cử nhân ngành Computing' }, detail: { en: 'University of Greenwich · Expected graduation: 2027', vi: 'Đại học Greenwich · Dự kiến tốt nghiệp: 2027' } }
   ],
   achievements: [
-    { en: 'GRE Talent Scholarship 2024 (50% tuition)', vi: 'Học bổng GRE Talent 2024 (50% Học phí)' },
+    { en: 'GRE Talent Scholarship 2024 (50% tuition)', vi: 'Học bổng GRE Talent 2024 (50% Học phí). Trị giá 267 triệu đồng.' },
     { en: 'Best Student Award Summer 2025 (Greenwich Vietnam - Can Tho Campus)', vi: 'Giải thưởng Best Student kỳ Summer 2025 (Greenwich Việt Nam - Cơ sở Cần Thơ)' },
+    { en: 'Top 3 Computing Student Award Fall 2024 & Summer 2025 (Greenwich Vietnam - Can Tho Campus)', vi: 'Giải thưởng Top 3 Student ngành Computing kỳ Fall 2024 & Summer 2025 (Greenwich Việt Nam - Cơ sở Cần Thơ)' },
     { en: '1st Place - Greenwich Vietnam Promptkathon 2025 (Can Tho Campus)', vi: 'Quán Quân Promptkathon 2025 - Greenwich Việt Nam, cơ sở Cần Thơ' },
     { en: 'IELTS Academic — Overall 8.0', vi: 'IELTS 8.0' },
   ],
+  // Replace the sample paths and captions with your own photographs.
+  // Set enabled to false to hide the gallery until it is ready to publish.
+  gallery: {
+    enabled: true,
+    heading: { en: 'Memorable Moments', vi: 'Một vài khoảnh khắc đáng nhớ' },
+    description: {
+      en: 'This is a gallery of memorable moments in my life, from achievements, academic events, to silly moments XD. How boring life would be if you only focus on work and never have fun! I hope you enjoy this glimpse into my life.',
+      vi: 'Đây là một số khoảnh khắc đáng nhớ trong cuộc đời của mình từ cấp 3 đến đại học. Mình hi vọng những bức ảnh này sẽ giúp các bạn hiểu hơn về mình. Nhìn mình vậy thôi chứ mình dui lắm hihi.'
+    },
+    photos: [
+      { src: 'assets/gallery/Best_student.jpg', caption: { en: 'Best Student Award', vi: 'Nhận giải Best Student Summer 2025' }, alt: { en: 'Best Student Award', vi: 'Nhận giải Best Student Summer 2025' } },
+      { src: 'assets/gallery/promptkathon.jpg', caption: { en: 'Promptkathon 2025', vi: 'Vô địch Promptkathon 2025' }, alt: { en: 'Promptkathon 2025', vi: 'Vô địch Promptkathon 2025' } },
+      { src: 'assets/gallery/FETC.jpg', caption: { en: 'FETC 2025 Conference', vi: 'Tham dự hội thảo FETC 2025' }, alt: { en: 'FETC 2025 Conference', vi: 'Hội thảo FETC 2025' } },
+      { src: 'assets/gallery/GRE_Talent.jpg', caption: { en: 'GRE Talent Scholarship', vi: 'Học bổng GRE Talent 2024 ft. Cô Dẹn' }, alt: { en: 'GRE Talent Scholarship', vi: 'Học bổng GRE Talent 2024' } },
+      { src: 'assets/gallery/Kiyeu.jpg', caption: { en: 'Graduation Photoshoot', vi: 'Chụp hình tốt nghiệp với D2K10' }, alt: { en: 'Graduation Photoshoot', vi: 'Kỉ yếu tốt nghiệp' } },
+      { src: 'assets/gallery/rung_chuong_vang.jpg', caption: { en: 'High School Competition that I kinda don\'t know how to translate to english lol', vi: 'Rung Chuông Vàng THSP' }, alt: { en: 'High School competition that i kinda don\'t know how to translate to english lol', vi: 'Rung Chuông Vàng THSP' } },
+      { src: 'assets/gallery/scarf.jpg', caption: { en: 'Don\'t ask', vi: 'Đừng hỏi' }, alt: { en: 'Me with scarf', vi: 'Tui và cái khăn choàng' } },
+      
+    ]
+  },
   contacts: [
     { label: { en: 'Curriculum Vitae (PDF)', vi: 'CV (PDF)' }, url: '', icon: 'document' },
     { label: 'Email', url: 'na6367q@gre.ac.uk' },

@@ -34,6 +34,77 @@ function contactIcon(item) {
   span.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${drawing}</svg>`;
   return span;
 }
+// Gallery content follows the same bilingual rendering pattern as the rest of the site.
+let activePhoto = 0;
+const lightbox = byId('gallery-lightbox');
+const galleryLabels = {
+  en: { open: 'Open photo', close: 'Close photo viewer', previous: 'Previous photo', next: 'Next photo' },
+  vi: { open: 'Mở ảnh', close: 'Đóng trình xem ảnh', previous: 'Ảnh trước', next: 'Ảnh tiếp theo' }
+};
+function renderGallery() {
+  const gallery = SITE.gallery;
+  const labels = galleryLabels[language];
+  byId('gallery-section').hidden = !gallery.enabled || gallery.photos.length === 0;
+  byId('gallery-heading').textContent = local(gallery.heading);
+  byId('gallery-intro').textContent = local(gallery.description);
+  byId('lightbox-title').textContent = local(gallery.heading);
+  byId('lightbox-close').setAttribute('aria-label', labels.close);
+  byId('lightbox-prev').setAttribute('aria-label', labels.previous);
+  byId('lightbox-next').setAttribute('aria-label', labels.next);
+  byId('gallery-grid').replaceChildren(...gallery.photos.map((photo, index) => {
+    const figure = element('figure', '', 'gallery-photo');
+    const button = element('button', '', 'gallery-photo-button');
+    button.type = 'button';
+    button.setAttribute('aria-label', `${labels.open}: ${local(photo.caption)}`);
+    const image = element('img');
+    image.src = photo.src;
+    image.alt = local(photo.alt);
+    image.loading = 'lazy';
+    image.decoding = 'async';
+    button.append(image);
+    button.addEventListener('click', () => {
+      activePhoto = index;
+      renderLightbox();
+      lightbox.showModal();
+    });
+    figure.append(button, element('figcaption', local(photo.caption)));
+    return figure;
+  }));
+  if (lightbox.open) renderLightbox();
+}
+function renderLightbox() {
+  const photos = SITE.gallery.photos;
+  const photo = photos[activePhoto];
+  const image = byId('lightbox-image');
+  image.src = photo.src;
+  image.alt = local(photo.alt);
+  byId('lightbox-caption').textContent = local(photo.caption);
+  byId('lightbox-count').textContent = `${activePhoto + 1} / ${photos.length}`;
+  byId('lightbox-prev').disabled = photos.length < 2;
+  byId('lightbox-next').disabled = photos.length < 2;
+}
+function movePhoto(direction) {
+  const count = SITE.gallery.photos.length;
+  if (!count) return;
+  activePhoto = (activePhoto + direction + count) % count;
+  renderLightbox();
+}
+byId('lightbox-close').addEventListener('click', () => lightbox.close());
+byId('lightbox-prev').addEventListener('click', () => movePhoto(-1));
+byId('lightbox-next').addEventListener('click', () => movePhoto(1));
+lightbox.addEventListener('keydown', event => {
+  if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+    event.preventDefault();
+    movePhoto(event.key === 'ArrowLeft' ? -1 : 1);
+  }
+});
+// Only clicks on the backdrop (outside the dialog bounds) dismiss the viewer.
+lightbox.addEventListener('click', event => {
+  if (event.target !== lightbox) return;
+  const rect = lightbox.getBoundingClientRect();
+  if (event.clientX < rect.left || event.clientX > rect.right ||
+      event.clientY < rect.top || event.clientY > rect.bottom) lightbox.close();
+});
 function render() {
   const t = TEXT[language];
   document.documentElement.lang = language;
@@ -110,6 +181,7 @@ function render() {
   const achievements = element('ul', '', 'achievement-list');
   SITE.achievements.forEach(item => achievements.append(element('li', local(item))));
   byId('achievements').replaceChildren(achievements);
+  renderGallery();
   byId('footer').textContent = `© ${new Date().getFullYear()} ${local(SITE.name)} · ${t.footer}`;
 }
 function setLanguage(value) {
